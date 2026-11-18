@@ -310,6 +310,7 @@ function renderCards(r) {
       ${state.items.size ? `<p>Three buckets, each with its cite. Only the first one goes in your written ask.</p>${totals}<ul class="verdict-list">${rows}</ul>` : '<p>Check what you need money for in the form and each item lands in one of three buckets: on VR&E’s list, not on the list, or prohibited. Only the first one goes in your written ask.</p>'}
       ${b.substance ? `<div class="warn-line"><strong>Cannabis or recreational-substance business.</strong> The manual bars it from any self-employment plan regardless of the items. ${esc(RULES.substance.plain)}</div>` : ''}
       ${shortTraining}
+      ${b.unlisted.length || b.prohibited.length ? '<p>For what VR&amp;E will not buy (marketing, insurance, working capital, a vehicle, a space), the <a href="/business-funding/">Veteran Business Funding Finder</a> shows where that money can come from.</p>' : ''}
       <div class="callout callout-gold"><h3>${esc(RULES.mostSevere.title)}</h3><p>${esc(RULES.mostSevere.plain)}</p></div>
       ${ruleBlock('approvable')}${ruleBlock('assistOthers')}${ruleBlock('beginOps')}${ruleBlock('prohibited')}${ruleBlock('mostSevere')}${ruleBlock('statute')}${b.substance ? ruleBlock('substance') : ''}`, false);
   }
